@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --bg-main: #050B16;
+    --bg-secondary: #081426;
+    --bg-panel: #0B192B;
+    --bg-card: rgba(11, 25, 43, 0.85);
+    --border-color: #18324B;
+    --border-highlight: #20D9E8;
+    --cyan: #20D9E8;
+    --electric-blue: #299CFF;
+    --purple: #9A65F5;
+    --success: #35D39A;
+    --warning: #F5B942;
+    --danger: #F06565;
+    --text-primary: #EDF5FF;
+    --text-secondary: #91A5BB;
+    --text-muted: #57708C;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom scrollbar for dark meteo aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #081426;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #18324B;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #20D9E8;
+}
+
+/* Glassmorphism panel helper */
+.meteo-panel {
+  background: rgba(11, 25, 43, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #18324B;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+}
+
+.meteo-panel-highlight {
+  background: rgba(11, 25, 43, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(32, 217, 232, 0.3);
+  box-shadow: 0 0 15px rgba(32, 217, 232, 0.15);
+}
+
+.meteo-glow-cyan {
+  box-shadow: 0 0 16px rgba(32, 217, 232, 0.35);
+}
+
+.meteo-glow-purple {
+  box-shadow: 0 0 16px rgba(154, 101, 245, 0.35);
+}
+
+/* Leaflet dark theme map tweaks */
+.leaflet-container {
+  background: #050B16 !important;
+  font-family: inherit !important;
+}
+
+.leaflet-tile {
+  filter: brightness(0.75) contrast(1.15) hue-rotate(185deg) saturate(1.2);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #18324B !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background-color: #0B192B !important;
+  color: #20D9E8 !important;
+  border-bottom: 1px solid #18324B !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #12243C !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0B192B !important;
+  color: #EDF5FF !important;
+  border: 1px solid #20D9E8 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7) !important;
+}
+
+.leaflet-popup-tip {
+  background: #0B192B !important;
+}
